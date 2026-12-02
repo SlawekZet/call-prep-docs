@@ -22,8 +22,11 @@ All errors return a JSON body with an `error` field containing a machine-readabl
 | `400`  | Bad request — invalid parameters      |
 | `401`  | Unauthorized — missing or invalid key |
 | `404`  | Not found — research ID doesn't exist |
+| `405`  | Wrong HTTP method                     |
 | `429`  | Too many requests — credits exhausted |
 | `500`  | Internal server error                 |
+
+A request answered with an error status uses no credit.
 
 ## Error codes
 
@@ -36,19 +39,19 @@ All errors return a JSON body with an `error` field containing a machine-readabl
 
 ### Request errors (400)
 
-| Code                     | Description                                    |
-| ------------------------ | ---------------------------------------------- |
-| `missing_email`          | `email` field is required                      |
-| `invalid_email_format`   | Email address is not valid                     |
-| `missing_key_id`         | API key ID not found in request                |
-| `api_key_has_no_product` | The key has no product context — regenerate it |
+| Code                             | Description                                    |
+| -------------------------------- | ---------------------------------------------- |
+| `invalid_json`                   | The request body is not valid JSON             |
+| `missing_required_fields`        | `email` is missing or empty. The response also has `"required": ["email"]` |
+| `invalid_email_format`           | Email address is not valid                     |
+| `api_key_has_no_product`         | The key has no product context: generate a new key |
+| `missing_or_invalid_research_id` | `GET /research-status`: the ID is missing or does not start with `res_` |
 
 ### Credit errors (429)
 
 | Code                  | Description                      |
 | --------------------- | -------------------------------- |
 | `credits_exhausted`   | Monthly credits are fully used   |
-| `trial_limit_reached` | Free plan 3-credit limit reached |
 
 Response body includes:
 
@@ -62,18 +65,28 @@ Response body includes:
 
 ### Not found (404)
 
-| Code        | Description                                                        |
-| ----------- | ------------------------------------------------------------------ |
-| `not_found` | The `research_id` does not exist or belongs to a different account |
+| Code                 | Description                                                        |
+| -------------------- | ------------------------------------------------------------------ |
+| `research_not_found` | The `research_id` does not exist or belongs to a different account |
+
+### Method errors (405)
+
+| Code                 | Description                                                       |
+| -------------------- | ----------------------------------------------------------------- |
+| `method_not_allowed` | Use `POST` for `/research` and `GET` for `/research-status`       |
+
+### Server errors (500)
+
+| Code             | Description                                          |
+| ---------------- | ---------------------------------------------------- |
+| `internal_error` | Something failed on our side. Safe to retry          |
 
 ### Research job errors
 
-These appear in the `error` field when `status` is `failed`:
-
-| Code             | Description                                               |
-| ---------------- | --------------------------------------------------------- |
-| `internal_error` | An unexpected error occurred in the pipeline              |
-| `timeout`        | The job exceeded maximum processing time (auto-retryable) |
+When `status` is `failed`, the `error` field holds a short message that says what
+went wrong. It is not one of the codes above, so check `status` rather than the
+exact text. A research still running after 10 minutes fails with an `error` that
+starts with `timeout`.
 
 ## Handling errors
 
@@ -103,7 +116,8 @@ if (!res.ok) {
 ## Retrying failed jobs
 
 If a research job returns `status: failed`, you can resubmit the same request.
-A new credit will be consumed. If failures persist for the same email,
+A new credit will be consumed. The credit for the failed job is refunded
+automatically, unless the job timed out. If failures persist for the same email,
 please contact [hello@callprep.app](mailto:hello@callprep.app).
 
 <Note>

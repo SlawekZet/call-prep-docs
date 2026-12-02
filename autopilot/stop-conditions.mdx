@@ -8,7 +8,8 @@ list of what ends it — and, just as importantly, what does not.
 
 <Note>
   Every condition below except unsubscribe, bounce and manual close is a
-  **toggle** on the Autopilot, under **When should it stop?**. What is checked is
+  **toggle** on the Autopilot, under **Advanced** → **Stop when** in the builder.
+  A connected call and a booked meeting share one toggle. What is checked is
   what you switched on.
 </Note>
 
@@ -19,11 +20,13 @@ list of what ends it — and, just as importantly, what does not.
 | Signal | Detail |
 | --- | --- |
 | **They reply, on any channel** | An answer on email, LinkedIn, WhatsApp or Telegram stops **every** channel, not just the one they answered on. Counted as a win. |
+| **A reply logged in HubSpot** | An email from the lead, logged on the HubSpot contact after they entered the sequence, also stops it (same toggle as replies). It counts as a win only when CallPrep also sees the reply in your connected mailbox. Otherwise the lead ends as *Replied in another thread*, which is closed, not won. |
 | **You log a connected call** | A call on the HubSpot contact with a *Connected* outcome, logged after the lead entered the sequence. |
-| **They book a meeting** | A meeting logged on the HubSpot contact after the lead entered the sequence. |
+| **They book a meeting** | A meeting logged on the HubSpot contact after the lead entered the sequence. Same toggle as the connected call. |
 | **A CRM property changes** | The property and value you nominated — for example *Lifecycle stage is opportunity*. Empty value means any change. |
-| **A LinkedIn invite is accepted** | Only if you switched this on. It then counts as a win. |
+| **A LinkedIn invite is accepted** | Only if you switched this on. It then counts as a win. It stops the sequence unless LinkedIn messages are still scheduled for that lead, because those need the acceptance to send. |
 | **They unsubscribe** | Always, on every channel, permanently. Not a toggle. |
+| **They ask you to stop** | A reply on LinkedIn, WhatsApp or Telegram that asks you to stop writing, or says they are not interested, ends the sequence like any reply. It is also saved like an unsubscribe, so no Autopilot contacts that address again. |
 | **You close the lead by hand** | From the lead's timeline in [Activity](/autopilot/activity#closing-a-lead-by-hand). |
 | **A hard bounce** | Stops the **email** steps for that lead only — the address failed, not the person. Other channels continue. |
 
@@ -106,8 +109,9 @@ Four outcomes are wins, and they are what the responded rate in
 - **LinkedIn invite accepted** — *only* on Autopilots where you switched that
   condition on
 
-Everything else that ends a sequence — completed, unsubscribed, CRM property,
-closed by hand, no reachable channel — is closed, not won.
+Everything else that ends a sequence (completed, unsubscribed, CRM property,
+a reply seen only in HubSpot, closed by hand, no reachable channel) is closed,
+not won.
 
 <Note>
   A lead that replied **keeps** its win even if the sequence is later closed by
@@ -133,9 +137,11 @@ closed by hand, no reachable channel — is closed, not won.
 </Accordion>
 
 <Accordion title="I want the sequence to end as soon as someone connects on LinkedIn.">
-  Switch on **LinkedIn invite accepted (you're connected)**. Bear in mind that any
-  LinkedIn messages you scheduled after the request will then never send — which is
-  correct if connecting was the point, and a mistake if you meant to follow up.
+  Switch on **LinkedIn invite accepted (you're connected)**. The acceptance then
+  counts as a win, and the sequence stops on every channel. One exception: if
+  LinkedIn messages are still scheduled for that lead, the sequence carries on so
+  they can send, because the acceptance is what lets them go out. To end it at the
+  acceptance, leave LinkedIn message steps out of that sequence.
 </Accordion>
 
 <Accordion title="Can I restart a lead whose sequence ended?">

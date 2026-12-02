@@ -3,7 +3,8 @@ title: Autopilot settings
 description: The three account-wide settings behind every Autopilot — how long a lead waits for a match, when a late message is dropped, and which addresses are skipped outright.
 ---
 
-**Dashboard → Autopilot → the gear icon.** These apply to every Autopilot on the
+**Dashboard → Autopilot → Settings** (the button at the top of the Autopilot page,
+not the main Settings page). These apply to every Autopilot on the
 account, not to one of them.
 
 {/* SCREENSHOT ap-5 — spec in SCREENSHOTS.md */}
@@ -28,8 +29,9 @@ spent.
 | Your filter uses properties that are set at creation time, and waiting only delays the obvious | Your filter uses onboarding answers, enrichment fields, or anything a human fills in later |
 
 <Note>
-  If you have a **fallback Autopilot**, it gets the last look at the lead at the
-  end of this window, and takes it if its own filter matches.
+  If you have a **fallback Autopilot** (one with **Check this Autopilot last**
+  switched on), it gets the last look at the lead at the end of this window, and
+  takes it if its own filter matches.
 </Note>
 
 ---
@@ -64,11 +66,11 @@ narrowing is a choice — so neither is on unless you say so.
 
 | Setting | Skips |
 | --- | --- |
-| **Skip role-based addresses** | Mailboxes named after a function, not a person: `info@`, `contact@`, `kontakt@`, `office@`, `sales@`, `support@` and similar |
+| **Skip role mailboxes** | Mailboxes named after a function, not a person: `info@`, `contact@`, `kontakt@`, `office@`, `sales@`, `support@` and similar |
 | **Skip free mailbox providers** | Personal mailbox domains: Gmail, Outlook, Yahoo, iCloud, Proton, wp.pl and similar |
 
 Both are checked **before anything else**, so a skipped lead costs no research and
-no credit, and appears with its reason in the HubSpot intake log.
+no credit.
 
 <Warning>
   Free-provider skipping is blunter than it looks: a founder on Gmail is still a
@@ -88,7 +90,7 @@ lead does, through your CRM.
 | --- | --- | --- |
 | **Excluded domains** | Settings → Outreach | Companies never researched or contacted at all — your own domain, partners, customers |
 | **Research each contact only once** | Settings → Outreach | Stops a re-created or re-fired contact from spending a second credit. On by default |
-| **Content language** | Settings → Language | The language every generated message is written in |
+| **AI output language** | Settings → AI content | The language every generated message is written in |
 | **Email signature and sender identity** | Settings → Outreach | Required before any email step can send |
 | **Daily limits, sending hours, warm-up** | Each channel's integration page | Per seat and per mailbox — see [LinkedIn](/integrations/linkedin) and [Email](/integrations/email) |
 

@@ -5,9 +5,11 @@ description: Understanding credit consumption and request limits.
 
 ## Credits
 
-Each call to `POST /research` consumes **1 credit** from your monthly plan.
-Credits reset at the start of your billing cycle, and are shared with the Chrome
-extension and the Autopilot — one pool for the whole account.
+Each accepted call to `POST /research` (answered with `202`) consumes **1 credit**
+from your monthly plan. A request refused with an error, such as an invalid email
+address or key, uses no credit. Credits reset at the start of your billing cycle,
+and are shared with the Chrome extension and the Autopilot, one pool for the
+whole account.
 
 | Plan       | Credits/month |
 | ---------- | ------------- |
@@ -30,8 +32,9 @@ but the response is near-instant.
 
 ## Credit alerts
 
-You can enable email notifications when you reach 75% and 95% of your monthly credits
-in [Settings → Notifications](https://call-prep-api.vercel.app/settings).
+Email notifications when you reach 75% and 95% of your monthly credits are on by
+default. You can turn them off in
+[Settings → Notifications](https://call-prep-api.vercel.app/settings?tab=notifications).
 
 ## What happens when credits run out
 

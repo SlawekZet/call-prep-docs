@@ -25,6 +25,11 @@ A credit is consumed whether the result comes from cache or from live lookups.
   once** is on (the default)
 - Sending, retrying, skipping or rescheduling any outreach message
 - Polling `GET /research-status`
+- A `POST /research` request refused because the email address is missing or
+  badly formed. It is checked before a credit is taken
+- **Write an example** in the first-time setup (**Set up CallPrep**): it researches
+  one of your own HubSpot contacts with one of your three free researches a month,
+  not with a plan credit
 
 ## Credit reset
 
@@ -59,7 +64,6 @@ Credits are refunded automatically if a research job fails due to an infrastruct
 
 - The prospect wasn't found in any data source
 - The AI step failed but other data was returned
-- You submitted an invalid email
 
 If you believe a credit was incorrectly consumed, contact
 [hello@callprep.app](mailto:hello@callprep.app) with the `research_id`.

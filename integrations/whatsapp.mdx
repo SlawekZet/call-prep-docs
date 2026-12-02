@@ -16,7 +16,7 @@ deliberately.
 <Note>
   Add a **WhatsApp step** to a sequence in **Dashboard → Autopilot** — a
   connected number on its own never sends anything. WhatsApp is available on the
-  BDR+ plan; see the [Billing page](https://call-prep-api.vercel.app/billing).
+  BDR+ plan; see the [Billing page](https://api.callprep.app/billing).
 </Note>
 
 ---
@@ -57,7 +57,7 @@ right before each send, so a number added later still gets used.
 | --- | --- | --- |
 | **Timezone** | Your browser's timezone | Everything below is in this timezone |
 | **Send from / Send until** | 06:00 – 22:00 | A WhatsApp message at 3 a.m. is worse than no message |
-| **Send on weekends** | Allowed | WhatsApp is not a professional network — weekends are normal here |
+| **Send on weekends** | Off | You can turn it on. WhatsApp is not a professional network, so weekends are normal here |
 | **Daily limit** | Up to **20** messages | A hard ceiling. It cannot be raised, only lowered |
 
 ---
@@ -85,9 +85,9 @@ like LinkedIn's.
 ## What gets sent
 
 Messages are written per lead from the research and from the angle you gave the
-step. They are deliberately **very short** — a couple of lines, no links, no
-emoji, and they say who you are, because an unexplained message from an unknown
-number gets reported.
+step. They are deliberately **very short**: a couple of lines, no links (unless
+you put one in the step yourself), no emoji, and they say who you are, because an
+unexplained message from an unknown number gets reported.
 
 If the research found nothing credible to build on, the message is skipped with a
 reason rather than sent as filler.
@@ -97,12 +97,11 @@ the sequence on all channels.
 
 ---
 
-## Pausing and disconnecting
+## Disconnecting
 
-- **Pause** stops this number sending while keeping the connection.
-- **Disconnect** removes it. WhatsApp steps have nowhere to send from until a
-  number is connected again. You can also remove CallPrep from your phone under
-  **WhatsApp → Linked devices**.
+**Disconnect** removes this number. WhatsApp steps have nowhere to send from until
+a number is connected again. You can also remove CallPrep from your phone under
+**WhatsApp → Linked devices**.
 
 ---
 
@@ -129,10 +128,10 @@ the sequence on all channels.
 
 <Accordion title="Most of my WhatsApp steps are skipped — why?">
   Almost always because the lead has no phone number in HubSpot. Open the
-  Autopilot's **Activity** and expand a lead to see the reason on each step, and
-  check the delivery chip on the Autopilot row for how many of its leads have a
-  number at all. Inbound leads who filled in a form usually have one; prospected
-  lists usually do not.
+  Autopilot's **Activity** and expand a lead to see the reason on each step. To
+  see how many of its leads have a number at all, open the Autopilot and expand
+  **Who it can reach** under its channels. Inbound leads who filled in a form
+  usually have one; prospected lists usually do not.
 </Accordion>
 
 <Accordion title="Where does the phone number come from?">
@@ -149,7 +148,7 @@ the sequence on all channels.
 <Accordion title="Will the lead see that this was automated?">
   There is no marker on the message — it comes from your number and reads like
   something you wrote. Which is also why the messages are short, mention who you
-  are, and never carry a link.
+  are, and carry no link unless you put one in the step.
 </Accordion>
 
 <Accordion title="What happens if someone answers?">

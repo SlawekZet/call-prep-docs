@@ -81,13 +81,14 @@ marker with:
 - **File:** `linkedin-schedule.png`
 - **Where:** Dashboard → Integrations → LinkedIn, a **connected** seat expanded
 - **Must show:** account name with the *connected* status, Timezone, Send
-  from/until, Daily limit set to 20, the *Send on weekends* toggle, and the
+  from/until, Daily limit set to 20, the line saying invites are never sent at
+  weekends, and the
   Pause / Disconnect controls
 - **Redact:** the LinkedIn account name → a demo name
 
 ### li-3 (optional) · The risk confirmation
 - **File:** `linkedin-risk-modal.png`
-- **How to trigger:** set *Send until* to 23:00 (or switch weekends on) and click
+- **How to trigger:** set *Send until* to 23:00 and click
   Save — the blocking confirmation appears
 - **Must show:** the full modal text and both buttons
 - **Where it would go:** next to the "Sending limits" warning in the page. Add it
@@ -194,11 +195,13 @@ marker with:
 ### ap-1 · The builder, open on a new Autopilot
 - **File:** `autopilot-builder.png`
 - **Where:** Dashboard → Autopilot → **Build from scratch**
-- **State:** name filled in (`Agencies — Poland`), one filter rule set, Email and
+- **State:** name filled in (`Agencies, Poland`) in the title field at the top,
+  one filter rule set, Email and
   LinkedIn on, two or three touches in the sequence — a builder that looks used,
   not blank
-- **Must show:** the four cards in order (Name · Who should it contact? · Where can
-  it reach out? · the sequence), and the save bar at the bottom of the frame
+- **Must show:** the cards in order (Who should it contact? · What should it get,
+  and how should it sound? · Where can it reach out? · the sequence · Advanced),
+  and the save bar at the bottom of the frame with **Turn on**
 - **Crop:** the form column only, no sidebar
 
 ### ap-2 · Show example
@@ -216,7 +219,7 @@ marker with:
 - **State:** a lead with a **mixed** history — at least one sent message, one
   skipped touch **with a visible reason**, and one still scheduled
 - **Must show:** the reason text on the skipped touch (this is the whole point of
-  the shot), and the sent message body
+  the shot), and the sent message body (click the sent touch's row to open it)
 - **Redact:** lead name, email, company → demo values
 
 ### ap-4 · The queue
@@ -227,24 +230,24 @@ marker with:
 
 ### ap-5 · Autopilot settings
 - **File:** `autopilot-settings.png`
-- **Where:** Dashboard → Autopilot → the gear icon
+- **Where:** Dashboard → Autopilot → **Settings**
 - **Must show:** all three blocks in one frame — Queue wait time with an option
   selected, the lateness options with **Off** selected, and both *Addresses to
   skip* checkboxes
 
 ### ap-6 · A template, expanded
 - **File:** `autopilot-template.png`
-- **Where:** Dashboard → Autopilot → **📚 Templates** → expand one
+- **Where:** Dashboard → Autopilot → **Templates** → expand one
 - **Must show:** the sequence timeline across the top, a few steps with their
   angles beneath it, and the **Use this template** button
 
 ### ap-7 · Analytics
 - **File:** `autopilot-analytics.png`
-- **Where:** Dashboard → Autopilot → **📈 Analytics**
+- **Where:** Dashboard → Autopilot → **Analytics**
 - **State:** an account with at least a few weeks of history and a non-zero
   responded rate — zeros teach nothing
-- **Must show:** the outcome tiles, the responded rate, and the weekly chart with
-  bars and the rate line
+- **Must show:** the outcome tiles, the responded rate, the weekly chart with
+  bars and the rate line, and the **Response channels** panel
 
 ---
 

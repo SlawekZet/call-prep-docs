@@ -50,8 +50,9 @@ They answer → the sequence stops, on every channel
 ## Which Autopilot gets a lead
 
 Autopilots are checked **top to bottom**, and the **first matching filter wins**.
-Nothing further down ever sees that lead. Use the arrows on the list to reorder —
-specific Autopilots above, broad ones below.
+Nothing further down ever sees that lead. To reorder, drag a row by its handle, or
+use **Move up** and **Move down** in the row's menu. Put specific Autopilots above,
+broad ones below.
 
 - An Autopilot with **no filter** matches every lead. That is occasionally what
   you want, as a catch-all at the bottom of the list, and never what you want by
@@ -59,7 +60,10 @@ specific Autopilots above, broad ones below.
   *Never reached*.
 - A **fallback Autopilot** is checked differently: it is skipped during the normal
   pass and gets the **last look** at a lead just before it would be abandoned. It
-  keeps its own filter — a fallback is not the same thing as a catch-all.
+  keeps its own filter: a fallback is not the same thing as a catch-all. To make
+  one, switch on **Check this Autopilot last** under **Advanced** in the builder.
+  There can be only one. The list keeps it at the bottom, labelled
+  **Catch-all · checked last**.
 - A lead already in an active sequence is not enrolled a second time.
 
 ---

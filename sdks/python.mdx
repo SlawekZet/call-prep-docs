@@ -66,7 +66,7 @@ def safe_research(email: str) -> dict | None:
     except HTTPError as e:
         code = e.response.json().get('error')
 
-        if code in ('credits_exhausted', 'trial_limit_reached'):
+        if code == 'credits_exhausted':
             print('Credit limit reached — upgrade your plan')
         elif code == 'invalid_key':
             print('Invalid API key')

@@ -1,6 +1,6 @@
 ---
 title: Build your first Autopilot
-description: Step by step through the builder — who it contacts, where it reaches out, how it sounds, what it sends, and when it stops.
+description: Step by step through the builder (who it contacts, how it sounds, where it reaches out, what it sends, and when it stops).
 ---
 
 Go to **Dashboard → Autopilot** and either **Start from a template** (see
@@ -16,6 +16,8 @@ through the second one, because that is the version where you see every decision
 Name it after **who it targets**, not what it sends — `Agencies — Poland`, not
 `Email sequence 2`. In three months this list will have eight rows and you will be
 reading it in a hurry.
+
+The name is the title field at the top of the builder.
 
 ---
 
@@ -50,26 +52,7 @@ Add up to three rules and choose whether **all** must be true (AND) or **any**
 
 ---
 
-## 3. Where can it reach out?
-
-Toggle the channels this Autopilot may use. Only channels you have actually
-connected can send.
-
-Under the channels is a line worth reading before you commit: **how many of this
-Autopilot's leads are reachable that way**. A LinkedIn step is useless to a lead
-with no LinkedIn profile, and a WhatsApp step is useless without a phone number in
-your CRM. This is where you find that out, rather than two weeks later.
-
-<Note>
-  WhatsApp and Telegram only message leads who already engaged, unless you switch
-  that off per channel. A sequence made **only** of those steps will wait
-  indefinitely for a warm signal it cannot itself produce — pair them with email
-  or LinkedIn.
-</Note>
-
----
-
-## 4. How should it sound, and what is it for?
+## 3. What should it get, and how should it sound?
 
 **Tone** changes the voice and the greeting. It never changes what a message asks
 for.
@@ -97,6 +80,16 @@ you before the Autopilot can be switched on:
   reader cannot do.
 </Warning>
 
+**Form of address** appears only when your content language (Settings → AI
+content) has two ways of saying "you", for example Polish or German. Choose the
+informal or the formal form. Every message from this Autopilot then uses that one
+form, the greeting included.
+
+**Style notes** is one standing instruction for every message this Autopilot
+writes, for example *"short paragraphs, no corporate adjectives"*. Write it here
+once instead of pasting it into every touch. It cannot override the length limits,
+the ban on invented facts, or the footer.
+
 **How did these leads come to you?** — one sentence, in your words
 (*"they registered for a trial"*, *"they downloaded the pricing guide"*). It
 becomes the **opening line of the first message**, which is most of the difference
@@ -104,9 +97,36 @@ between a cold email and an obvious one.
 
 ---
 
+## 4. Where can it reach out?
+
+Toggle the channels this Autopilot may use. Only channels you have actually
+connected can send.
+
+Each channel you switch on gets one line under the buttons: whether it is
+connected (for email, how many mailboxes), whether it writes to warm leads only,
+and a **Connect** or **Manage** link.
+
+Once the Autopilot has leads, a line under the channels, **Who it can reach, of
+its N leads**, opens to show **how many of this Autopilot's leads are reachable
+that way**. A LinkedIn step is useless to a lead with no LinkedIn profile, and a
+WhatsApp step is useless without a phone number in your CRM. This is where you find
+that out, rather than two weeks later.
+
+<Note>
+  WhatsApp and Telegram only message leads who already engaged, unless you switch
+  that off per channel. A sequence made **only** of those steps will wait for a
+  warm signal it cannot itself produce, and its messages expire unsent after three
+  weeks. Pair them with email or LinkedIn. The builder warns you when this is the
+  case.
+</Note>
+
+---
+
 ## 5. The sequence
 
-Each touch is a **day**, a **channel**, and an **angle**.
+Each touch is a **day**, a **channel**, and an **angle**. In the builder, every
+touch is one row: its day, its channel and a one-line purpose. Click a row to open
+it.
 
 - **Day** — 1 is the day the lead is enrolled. Later touches are business days
   from there.
@@ -119,6 +139,15 @@ Each touch is a **day**, a **channel**, and an **angle**.
   the rest reply inside the same thread.
 - **Uses research** — which signals to build on: their post, their title, the
   company, the fit with your product. Leave it alone for a sensible default.
+- **Purpose**: one line, in your words, on what the touch does. It is what the
+  closed row shows. Left empty, the row shows the first sentence of the angle. The
+  AI writes from the angle, not from this line.
+- **Open with**: a sentence every lead gets word for word, right after the
+  greeting. Leave it empty and the AI opens from the angle.
+- **Never say**: phrases this touch must never write, in any wording. Type a
+  phrase and press Enter.
+- **Length**: a word limit for this touch. If the channel's own limit is shorter,
+  the shorter one wins.
 
 ### Show example
 
@@ -143,7 +172,8 @@ it cannot override, because they are not style preferences:
   Quote a sentence in the angle and it will be reproduced nearly word for word in
   **every** message from that step. That is a good way to pin an opening you like
   — and a good way to send four hundred people the same sentence. The builder
-  warns you when a step does this.
+  warns you when a step does this. If a line must go out word for word, put it in
+  **Open with** instead.
 </Tip>
 
 ### A note on LinkedIn steps
@@ -153,6 +183,19 @@ is accepted. A message step waits for the acceptance on its own and gives up aft
 a week rather than hanging forever. A second connection request in the same
 sequence can never do anything — LinkedIn allows one — and the builder says so.
 
+### Writing the connection note yourself
+
+On a connection request, **Who writes the note** has two choices: **AI, from an
+angle** (the default) or **You, word for word**. With the second, you type the
+whole note in **Connection note**, and it goes out exactly as you wrote it, without
+AI. **+ First name** adds the lead's first name. Nothing else is filled in.
+
+Every connection note is kept to 200 characters, on every LinkedIn account, paid or
+free. The counter under the field counts the first name as 20 letters, and a note
+that runs over cannot be saved. When your note uses the first name, a lead with no
+usable first name is skipped, and so is a lead whose very long name would push the
+note over 200.
+
 ### ✨ Build with AI
 
 **Build with AI** drafts the whole sequence from your product, channels and
@@ -161,30 +204,67 @@ least the first two touches, and cut anything you would not send yourself.
 
 ---
 
-## 6. When should it stop?
+## 6. Advanced
+
+The last card, **Advanced**, is closed unless something in it differs from the
+default. It holds the stop conditions and two rarer settings.
+
+### Stop conditions
+
+Under the touches, one line says when a lead's sequence stops. **Change** opens
+the switches under **Stop when**:
 
 | Condition | What it means |
 | --- | --- |
 | **They reply — on any channel** | Email, LinkedIn, WhatsApp or Telegram. Leave this on. |
 | **You log a connected call, or they book a meeting (in HubSpot)** | Someone on your side already picked this lead up. |
 | **LinkedIn invite accepted (you're connected)** | A choice, not a default — see below. |
-| **A CRM property changes** | Nominate a property and a value. Leave the value empty to stop on any change. |
+| **CRM field** … **becomes** | Nominate a property and a value. Leave the value empty to stop on any change. |
 
 <Warning>
   **An accepted connection request is a connection, not an answer.** Turn this on
   if connecting *is* the goal of the sequence — the acceptance is then counted as
-  a win. Leave it off if you plan to say something afterwards, or the sequence will
-  end exactly when it becomes useful.
+  a win. The sequence then stops on every channel, unless LinkedIn messages are
+  still scheduled for that lead: those need the acceptance to send, so the
+  sequence carries on. Leave it off if connecting is not the goal. An acceptance
+  then shows as **Connected**, and the sequence carries on.
 </Warning>
 
 Full detail, including what deliberately does **not** stop a sequence, is on
 [What stops a sequence](/autopilot/stop-conditions).
 
+### Check this Autopilot last
+
+Makes this Autopilot the **fallback**. It only gets leads that no other Autopilot
+took by the end of the queue wait time, and its own filter still applies then.
+There can be only one, and it always sits at the bottom of the list. See
+[Settings](/autopilot/settings#queue-wait-time).
+
+### Keep email follow-ups in one thread
+
+On by default when email is on. Every email after the first is sent as a reply to
+the first one, so the lead sees one conversation. That is why only the first email
+has a **Subject angle**.
+
 ---
 
-## 7. Save and switch on
+## 7. Save and turn on
 
-Save from the bar at the bottom, then switch the Autopilot on in the list.
+Save from the bar at the bottom: **Create Autopilot** the first time, **Save
+changes** after that. A new Autopilot is saved switched off, and the builder stays
+open on it.
+
+While an Autopilot is off, a card at the top of the builder lists what still keeps
+it off, under **Before it can run**: no name, a filter rule on a property your
+HubSpot does not have, a goal without its link or question, no channel switched on,
+an empty sequence, or a touch with no angle. Each item links to the field that
+fixes it. Two items only warn and do not block: no lead filter, and a channel that
+is on but not connected. When nothing blocks, the card says **Ready to turn on**.
+
+Then press **Turn on** in the bar (**Save & turn on** if you have unsaved changes).
+It stays greyed out while anything on the list blocks it. You can also switch an
+Autopilot on or off from its row in the list, where it shows **On**, **Off**, or
+**Needs setup** when its goal still needs a link or a question.
 
 From that moment, a **new** contact matching the filter is researched and enrolled
 within about a minute. Existing contacts are not swept up — the Autopilot acts on
@@ -209,16 +289,20 @@ After a day or two, check:
 </Accordion>
 
 <Accordion title="Can I edit an Autopilot that is already running?">
-  Yes, and the changes apply to messages that have not been sent yet. Leads
-  already enrolled keep their place in the sequence. Deleting a step from the
-  middle can leave already-scheduled messages without a matching angle — they fall
-  back to a generic one rather than sending something written for a different step.
+  Yes. A message is written when it is sent, so an edited angle applies to every
+  message not sent yet. Leads already enrolled keep the schedule they got when
+  they entered: a touch you add reaches new leads only, and deleting one does not
+  shorten their sequence. Each scheduled message takes the angle of the touch now
+  at its position on that channel (the second email takes whatever is now the
+  second email touch). A message left with no touch at its position falls back to
+  a generic angle.
 </Accordion>
 
 <Accordion title="What happens if I archive an Autopilot?">
   It stops routing new leads and leads in flight are stopped, but everything it
   did stays: the leads, the messages, the analytics. Nothing is deleted, and a lead
-  that already replied keeps its win.
+  that already replied keeps its win. **Archive** is in the menu on its row, and
+  the Autopilot then leaves the list.
 </Accordion>
 
 <Accordion title="Why is my second connection request greyed out or ignored?">

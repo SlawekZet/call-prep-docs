@@ -138,7 +138,7 @@ contacts the right people and says something true about them.
 
 | Screen | Narration |
 | --- | --- |
-| Scroll to **When should it stop?**. Check the reply condition. | "This is the part people skip and then regret. A reply stops everything, on every channel — that one should always be on." |
+| Under the touches, click **Change** on the line that says when a sequence stops. Check the reply condition. | "This is the part people skip and then regret. A reply stops everything, on every channel — that one should always be on." |
 | Check the call/meeting condition and point at the CRM property condition. | "A logged call that connected, or a booked meeting, means someone on your side already picked this person up. And you can nominate any CRM property — when a lifecycle stage changes, the sequence ends." |
 | Hover the LinkedIn-accepted condition without checking it. | "This one is a choice, not a default: an accepted connection request is a connection, not an answer. Turn it on if connecting is the goal. Leave it off if you plan to say something afterwards." |
 
