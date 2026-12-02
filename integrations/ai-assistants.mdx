@@ -1,18 +1,23 @@
 ---
-title: AI assistants (Claude, ChatGPT)
-description: Research a lead from Claude, ChatGPT or Claude Code with the CallPrep connector.
+title: MCP server (Claude, ChatGPT)
+description: Connect Claude, ChatGPT or Claude Code to the CallPrep MCP server and research a lead from the chat.
 tag: "Beta"
 ---
 
 <Note>
-  The CallPrep connector is in beta. To get access for your account, write to us at
+  The CallPrep MCP server is in beta. To get access for your account, write to us at
   [hello@callprep.app](mailto:hello@callprep.app).
 </Note>
 
 ## What it does
 
-The CallPrep connector lets your AI assistant use your CallPrep account. Ask it
-about a lead in plain words, for example *"Research jane@acme.com with CallPrep"*.
+The CallPrep MCP server connects your AI assistant to your CallPrep account. MCP
+(Model Context Protocol) is the open standard that Claude, ChatGPT and other
+assistants use to connect to outside services. Claude calls an MCP server a
+*connector*.
+
+Once it is connected, ask your assistant about a lead in plain words, for example
+*"Research jane@acme.com with CallPrep"*.
 
 The assistant can:
 
@@ -25,9 +30,9 @@ The assistant can:
 It cannot read research started from your calendar, the Chrome extension or an
 Autopilot. Open those in CallPrep.
 
-The connector does not send messages and does not change your Autopilots.
+The MCP server does not send messages and does not change your Autopilots.
 
-**Connector address:** `https://mcp.callprep.app/mcp`
+**MCP server address:** `https://mcp.callprep.app/mcp`
 
 ---
 
@@ -35,13 +40,13 @@ The connector does not send messages and does not change your Autopilots.
 
 1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
 2. Click **Add**, then **Add custom connector**.
-3. Enter the name `CallPrep` and the address `https://mcp.callprep.app/mcp`.
+3. Enter the name `CallPrep` and the MCP server address `https://mcp.callprep.app/mcp`.
 4. Click **Sign in now**. When Claude asks how to sign in, choose
    **Register automatically**.
 5. CallPrep opens. Sign in if asked, check that the account shown is the right one,
    and click **Allow**.
 
-The connector then works wherever you use Claude with that account.
+The CallPrep MCP server then works wherever you use Claude with that account.
 
 {/* SCREENSHOT mcp-1: spec in SCREENSHOTS.md */}
 
@@ -51,8 +56,8 @@ The connector then works wherever you use Claude with that account.
 
 1. In ChatGPT, open **Settings** → **Plugins**, then the catalog.
 2. Click **+** and choose **Add custom MCP server**.
-3. Enter the address `https://mcp.callprep.app/mcp` and choose **OAuth** as the
-   sign-in method.
+3. Enter the MCP server address `https://mcp.callprep.app/mcp` and choose
+   **OAuth** as the sign-in method.
 4. Confirm the warning with **I understand and want to continue**, then click
    **Create as a plugin**.
 5. CallPrep opens. Sign in if asked, check the account, and click **Allow**.
@@ -64,7 +69,7 @@ asks whether it may use CallPrep in a chat, confirm it.
 
 ## Claude Code
 
-Add the connector once, for all your projects:
+Add the MCP server once, for all your projects:
 
 ```bash
 claude mcp add --transport http --scope user callprep https://mcp.callprep.app/mcp
@@ -114,8 +119,8 @@ API key ends when you revoke the key.
 
 | What | Limit |
 | --- | --- |
-| Researches through the connector | 50 a day per account |
-| All connector requests | 500 a day per account |
+| Researches through the MCP server | 50 a day per account |
+| All MCP server requests | 500 a day per account |
 
 The limits reset at midnight UTC. A research also needs a free credit, as always.
 
@@ -139,12 +144,12 @@ More in our [privacy policy](https://callprep.app/privacy).
 
 <AccordionGroup>
   <Accordion title="CallPrep says the assistant can't connect to your account yet">
-    The connector is in beta and is not open for your account yet. Write to us at
+    The MCP server is in beta and is not open for your account yet. Write to us at
     [hello@callprep.app](mailto:hello@callprep.app) and we will turn it on.
   </Accordion>
   <Accordion title="The assistant says the research was started outside the connector">
     The research was started from your calendar, the Chrome extension or an
-    Autopilot. The connector cannot read those. Open the research in CallPrep, or
+    Autopilot. The MCP server cannot read those. Open the research in CallPrep, or
     ask the assistant to research the lead again (this uses a credit).
   </Accordion>
   <Accordion title="The assistant asks me to connect again">
@@ -152,8 +157,8 @@ More in our [privacy policy](https://callprep.app/privacy).
     Connect it again as described above.
   </Accordion>
   <Accordion title="The assistant says the daily limit is reached">
-    Your account used its daily connector limit. It resets at midnight UTC. Nothing
-    was started and no credit was used for that request.
+    Your account used its daily MCP server limit. It resets at midnight UTC.
+    Nothing was started and no credit was used for that request.
   </Accordion>
   <Accordion title="The assistant says there are no credits left">
     Research credits for this billing period are used up. See
