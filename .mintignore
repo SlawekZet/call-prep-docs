@@ -1,0 +1,7 @@
+# Internal notes for whoever writes these docs, not pages for customers.
+# Without this file Mintlify publishes every .md and .mdx file as a page,
+# linked or not.
+README.md
+SCREENSHOTS.md
+VIDEOS.md
+TO_DO.md

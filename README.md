@@ -19,6 +19,23 @@ mintlify dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Check pages before merging
+
+Mintlify does not build pull requests, and one page it cannot parse stops the
+whole deploy after merge (for example `<2s` in text, which MDX reads as a tag).
+The **MDX check** workflow compiles every page on each pull request. To run it
+locally:
+
+```bash
+npm install --no-save @mdx-js/mdx@3.1.1 remark-gfm@4.0.1
+node scripts/check-mdx.mjs
+```
+
+Mintlify publishes every `.md` and `.mdx` file as a page, linked or not.
+Internal notes (`SCREENSHOTS.md`, `VIDEOS.md`, `TO_DO.md`, this README) are
+listed in `.mintignore`, so they stay off the site. A new internal note goes
+there too.
+
 ## Structure
 
 ```
