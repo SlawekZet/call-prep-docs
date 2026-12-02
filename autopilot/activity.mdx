@@ -14,13 +14,16 @@ Four places answer almost every question about an Autopilot. In order:
 
 ## The row
 
-Each Autopilot shows **leads · active · responded · closed** and a **responded
-rate**.
+Each Autopilot shows **leads**, **responded** (with the responded rate) and
+**active**, plus **connected** and **failed** when there are any.
 
 The **delivery chip** appears only when leads are sitting **uncontacted** — it
 stays quiet when everything is moving, so when it does speak it is worth reading.
-Expanding it shows how many leads are waiting for a first message, and how many of
-this Autopilot's leads are reachable per channel.
+It reads, for example, **3 never contacted**. Expanding it shows how many leads
+have received nothing yet, how long the oldest has waited, and when the next send
+is due. It also lists the first few of those leads (click one to open it in
+Activity), and what share of touches were skipped, with the main reason. How many
+leads each channel can reach is in the builder, under **Where can it reach out?**.
 
 <Tip>
   Low reach on a channel is a configuration answer, not a fault: prospected lists
@@ -34,9 +37,16 @@ this Autopilot's leads are reachable per channel.
 **Activity** on an Autopilot opens the lead list. Filter by outcome — *active*,
 *responded*, *closed*, *failed* — or search by name, email or company.
 
-Expanding a lead shows its timeline: every touch, in order, with the channel, the
-step, when it was scheduled, when it was sent, **the message that actually went
-out**, and — where something did not happen — the reason.
+A lead who accepted your LinkedIn connection request shows a **Connected** tag.
+On Autopilots set to stop on an accepted invite, it counts as responded instead
+and shows **Accepted**. The **connected** button next to the outcome filters
+narrows the list to every lead who accepted.
+
+Expanding a lead shows its timeline: every touch, in order, as one row with its
+day and channel and one line saying what went out (the email subject or the first
+sentence), when it is scheduled, or why it did not happen. Click a touch to read
+**the message that actually went out**, and for email, the mailbox it was sent
+from.
 
 {/* SCREENSHOT ap-3 — spec in SCREENSHOTS.md */}
 
@@ -51,11 +61,14 @@ Nothing is skipped silently. These are the reasons you will actually see:
 | **No LinkedIn profile on this lead** | Enrichment found no profile, or the URL was unusable | Nothing — the other channels carry on |
 | **Already a connection — no invite needed** | You are already connected | Nothing. Message steps behind it still run |
 | **LinkedIn didn't return that profile** | The profile could not be reached at send time | Usually transient; check the profile still exists |
-| **LinkedIn invite was never accepted** | A message step waited a week past its date | Nothing — the sequence moves on |
+| **LinkedIn invite was never accepted** | A message step waited a week after the connection request went out | Nothing. The sequence moves on |
 | **Lead never warmed up** | A WhatsApp or Telegram step waited three weeks for a reply or an accepted invite | Expected on warm-only channels. Pair them with email or LinkedIn |
+| **Nothing specific to open with** | There was no lead context, synergy or hook to build that message on | Nothing to fix per lead. A generic message is the thing we refuse to send |
+| **No usable first name for this lead** | A connection note opens with the first name, and this lead has no real one (for example, only an initial) | Nothing. Email steps still go out, with a greeting that uses no name |
 | **Couldn't write a credible note / message** | The research produced nothing true to build on for that channel | Nothing to fix per lead. A generic message is the thing we refuse to send |
-| **Nothing to follow up with** | A follow-up email with no angle to build on — the first email still went | As above |
-| **The address stopped accepting mail** | A hard bounce ended the email steps for this lead | Other channels continue |
+| **Nothing researched to follow up with** | A follow-up email with no angle to build on. The first email still went | As above |
+| **With this lead's first name, the note you wrote runs past the 200 characters LinkedIn accepts** | A connection note you wrote word for word is too long once a long first name is filled in | Shorten the note |
+| **Their mail server rejected the last email** | A hard bounce ended the email steps for this lead | Other channels continue |
 
 ### What is *not* a skip
 
@@ -63,10 +76,15 @@ A message held back by the daily limit, the sending window, or a weekend is
 **rescheduled**, not skipped — it moves to the next available slot and keeps its
 place. If your queue is deep, "not sent yet" is far more common than "not sending".
 
+When a message is pushed back, the later messages on the same channel for that
+lead move back too, so they do not arrive bunched up or out of order. And a lead
+never gets more than one email from you in a day.
+
 ### Why a sequence ended
 
 The lead row carries the reason: *Lead replied*, *Connected on a call*, *Meeting
-booked*, *LinkedIn invite accepted*, *CRM property changed*, *Lead unsubscribed*,
+booked*, *LinkedIn invite accepted*, *CRM property changed*, *Replied in another
+thread*, *Lead unsubscribed*,
 *Closed manually*, *No reachable channel*, *Fell too far behind its schedule*,
 *Domain is on the excluded list*, *Its Autopilot was archived*.
 
@@ -126,8 +144,8 @@ filled in.
 
 ## Closing a lead by hand
 
-Under a lead's timeline in Activity: **close** ends that lead's sequence on every
-channel and cancels everything still queued for them.
+Under a lead's timeline in Activity: **Close lead** ends that lead's sequence on
+every channel and cancels everything still queued for them.
 
 - It cannot be undone — the lead comes back the way it arrived, through your CRM.
 - It does **not** retract a win: a lead who already replied stays counted as
@@ -148,8 +166,9 @@ Work down this list:
 4. **Are leads arriving at all?** If the queue is empty and no leads are enrolled,
    the problem is upstream — see
    [HubSpot troubleshooting](/integrations/hubspot#troubleshooting).
-5. **Are leads enrolled but nothing scheduled?** Check the delivery chip on the row
-   for the reachability of each channel.
+5. **Are leads enrolled but nothing scheduled?** Check the delivery chip on the row,
+   and **Who it can reach, of its N leads** under **Where can it reach out?** in
+   the builder.
 6. **Is everything simply queued?** Open Upcoming sends and the capacity bars.
 
 ---
@@ -160,19 +179,21 @@ Work down this list:
 
 <Accordion title="A lead is 'active' but nothing has been sent for days.">
   Either its next touch is genuinely days away, or its messages are behind the
-  daily limit. Expand the lead: a scheduled date in the future is the first case,
-  a date in the past that keeps moving is the second.
+  daily limit. Expand the lead: a scheduled date that stays put is the first case,
+  a date that keeps moving later is the second.
 </Accordion>
 
 <Accordion title="Every WhatsApp step on this Autopilot was skipped.">
-  Check the delivery chip on the row: if very few of its leads have a phone number
-  in your CRM, that channel cannot work for this audience, and the fix is in
-  HubSpot rather than in the Autopilot.
+  Open the Autopilot and look at **Who it can reach, of its N leads** under
+  **Where can it reach out?**. If very few of its leads have a phone number in your
+  CRM, that channel cannot work for this audience, and the fix is in HubSpot
+  rather than in the Autopilot.
 </Accordion>
 
 <Accordion title="Can I see the exact message that was sent?">
-  Yes — expand the lead in Activity. Each sent touch carries the real body, not a
-  reconstruction. If it was shortened to fit a channel limit, the timeline says so.
+  Yes. Expand the lead in Activity, then click the touch. Each sent touch carries
+  the real body, not a reconstruction. If it was shortened to fit a channel limit,
+  the timeline says so.
 </Accordion>
 
 <Accordion title="A lead shows 'No reachable channel'.">

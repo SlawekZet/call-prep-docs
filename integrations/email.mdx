@@ -64,9 +64,15 @@ changes usually take a few minutes.
 
 ### Finish: your sender identity
 
-Commercial email has to say who is sending it. Under
-**Settings → Outreach → Email signature** set your name, your company and a
-postal address, and optionally your photo or logo, phone and website.
+Commercial email has to say who is sending it. Your name (**Display name**) and
+**Company** come from **Settings → Profile**. The postal address comes from your
+**Billing data** on the same tab, or you can enter a different one in the
+**Email signature** card under **Settings → Outreach**.
+
+In that card you also choose how each email ends: **Built from your profile**
+(your name and company, plus an optional photo or logo, job title, website,
+calendar link and phone number), **Paste your own HTML** copied from your mail
+client, or **No signature**.
 
 <Warning>
   Until the identity is complete, email steps are **held** — the dashboard shows
@@ -74,11 +80,16 @@ postal address, and optionally your photo or logo, phone and website.
   WhatsApp and Telegram are unaffected.
 </Warning>
 
+You can leave the postal address out by switching off **Include a postal
+address** in the same card. CallPrep warns you first, because commercial email is
+generally required to carry one, and records your decision. Emails are then no
+longer held for a missing address.
+
 Every outreach email also carries a standard **unsubscribe header**, which mail
 clients turn into their own one-click unsubscribe button. You can add a visible
-opt-out as well: a P.S. in your own words ("just tell me and I'll stop") or a
-plain unsubscribe link. An unsubscribe stops every channel for that person, not
-just email.
+opt-out as well, in the same card: a P.S. in your own words ("just tell me and
+I'll stop") or a plain unsubscribe link. Both are off by default. An unsubscribe
+stops every channel for that person, not just email.
 
 {/* SCREENSHOT em-2 — spec in SCREENSHOTS.md */}
 
@@ -95,7 +106,7 @@ Open a mailbox row to see its settings.
 | **Of which imported** | A sub-limit for imported leads, so a bulk list cannot eat the day's capacity that fresh leads need. Defaults to 70% of the daily limit |
 | **This mailbox sends** | *Everything*, *Organic leads only*, or *Imported leads only* — useful for keeping bulk-list risk off the address you actually talk to people from |
 | **Collect replies here** | Marks this mailbox as the reply address for the account. Only a verified mailbox can be chosen |
-| **Pause this mailbox** | Sequences skip it and send from the others. Leads already assigned to it wait |
+| **Pause this mailbox** | Sequences skip it and send from the others. Leads already assigned to it move to another mailbox at their next email, or wait if there is none |
 
 {/* SCREENSHOT em-3 — spec in SCREENSHOTS.md */}
 
@@ -168,14 +179,34 @@ matched — anything else is passed over and nothing about it is stored.
 OAuth access can end without warning — a password change, a revoked grant, an
 admin policy. When that happens the mailbox is marked **Disconnected**, the
 dashboard shows a red banner, and you get an email asking you to reconnect. The
-other mailboxes keep sending in the meantime, at reduced capacity.
+other mailboxes keep sending in the meantime, at reduced capacity. Google may
+also ask you to review CallPrep's access to Gmail every six months. If that
+access lapses, it is handled the same way.
+
+To fix it, click **Reconnect Gmail** (or **Reconnect Outlook**) on the banner or
+on the mailbox row, and sign in as the same address. Its schedule, daily limit,
+warm-up and sending history are kept. Signing in with a different account
+connects that account as a new mailbox instead.
 
 A send that failed because the authorization was dead is **retried after you
 reconnect** — those leads are not skipped.
 
-If a send fails for another reason, the mailbox row explains it in plain language
-(a Google account without Gmail enabled, a domain not verified yet, rate
-limiting), with the provider's own wording under **Technical details**.
+If a test email (**Send test email** on the mailbox) fails for another reason, the
+mailbox explains it in plain language (a Google account without Gmail enabled, a
+domain not verified yet, rate limiting), with the provider's own wording under
+**Technical details**.
+
+---
+
+## Disconnecting a mailbox
+
+**Disconnect this mailbox**, at the bottom of a mailbox's settings, removes it
+from the list and ends CallPrep's access to it. Its settings, warm-up and sending
+history are kept: connect the same address again later and they come back
+(connecting it again needs a free mailbox slot on your plan). Leads assigned to
+it move to your other mailboxes at their next email, or wait if there is none.
+If it was the mailbox that collects replies, choose another one with
+**Collect replies here**.
 
 ---
 
@@ -201,7 +232,7 @@ skipped or rescheduled email. See [Credits](/plans/credits).
   It depends on your plan — the top of the Email page shows *N of M mailboxes*
   and hides the add button once you are at the limit. Reconnecting an address you
   already have never counts as a new mailbox, so you can always repair what you
-  have. See the [Billing page](https://call-prep-api.vercel.app/billing).
+  have. See the [Billing page](https://api.callprep.app/billing).
 </Accordion>
 
 <Accordion title="Why is my new mailbox only sending 5 emails a day?">
@@ -212,8 +243,10 @@ skipped or rescheduled email. See [Credits](/plans/credits).
 
 <Accordion title="Why are my emails on hold?">
   Your sender identity is incomplete. Commercial email must identify the sender,
-  so email steps wait until your name, company and postal address are filled in
-  under **Settings → Outreach → Email signature**. Other channels keep running.
+  so email steps wait until your name and company (**Settings → Profile**) and a
+  postal address are filled in. The banner's **Add details** button opens
+  **Settings → Outreach**, where the **Email signature** card lists what is still
+  needed. Other channels keep running.
 </Accordion>
 
 <Accordion title="Do follow-ups look like a new cold email each time?">
@@ -248,9 +281,9 @@ skipped or rescheduled email. See [Credits](/plans/credits).
 </Accordion>
 
 <Accordion title="Can I send from an alias or a shared mailbox?">
-  Connect the mailbox you can sign in to. Aliases and shared mailboxes work only
-  when the provider lets that account send as the address — if it does not, the
-  send is rejected and the row will say so.
+  Connect the mailbox you can sign in to. With Gmail and Outlook, emails go out
+  from the address of the account you sign in with, so an alias or a shared
+  mailbox cannot be picked as the sender.
 </Accordion>
 
 <Accordion title="What happens to unsubscribes?">

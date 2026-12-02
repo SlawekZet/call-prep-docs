@@ -89,8 +89,10 @@ curl -X POST \
 
 **400 — Invalid request**
 ```json
-{ "error": "missing_email" }
+{ "error": "invalid_json" }
+{ "error": "missing_required_fields", "required": ["email"] }
 { "error": "invalid_email_format" }
+{ "error": "api_key_has_no_product" }
 ```
 
 **429 — Credits exhausted**
@@ -111,6 +113,11 @@ See the [Errors reference](/api-reference/errors) for the full list of error cod
 <Note>
   Providing `prospect_name` and `company_name` improves match accuracy
   and is recommended whenever you have that information available.
+</Note>
+
+<Note>
+  A credit is taken only after the key, the request body and the key's product
+  pass every check. A request refused with a `400`, `401` or `429` uses no credit.
 </Note>
 
 <Tip>

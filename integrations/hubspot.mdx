@@ -43,9 +43,9 @@ reaches your Autopilots within about a minute.
 
 ### Step 1 — Connect HubSpot
 
-In the dashboard, go to **Integrations → HubSpot**, pick the product you want to
-integrate, and click **Connect HubSpot**. Approve the request in HubSpot and you
-are returned to CallPrep with the connection showing as *Connected*.
+In the dashboard, go to **Integrations → HubSpot** and click **Connect HubSpot**.
+Approve the request in HubSpot and you are returned to CallPrep with the
+connection showing as *Connected*.
 
 {/* SCREENSHOT hs-1 — spec in SCREENSHOTS.md */}
 
@@ -57,8 +57,9 @@ are returned to CallPrep with the connection showing as *Connected*.
 </Warning>
 
 <Note>
-  **One product per connection.** The connection is tied to the product you
-  picked. To point it at a different product, disconnect and connect again.
+  **One product per account.** The connection uses your account's product. To
+  change what you sell, edit it under **Settings → Product**. HubSpot stays
+  connected.
 </Note>
 
 ### Step 2 — Decide who gets contacted
@@ -194,6 +195,11 @@ stop reaching your Autopilots immediately; leads already enrolled keep running o
 what CallPrep already knows about them, minus any stop signal it can no longer
 read. Everything already written to your HubSpot timeline stays.
 
+Disconnect asks for a second click before it runs. If yours is the last CallPrep
+account connected to that HubSpot portal, it also uninstalls CallPrep from
+HubSpot, and HubSpot emails your super admins to confirm the uninstall.
+Reconnecting later asks for the permissions again.
+
 ---
 
 ## Troubleshooting
@@ -221,7 +227,8 @@ read. Everything already written to your HubSpot timeline stays.
 <Accordion title="How quickly does a new contact get picked up?">
   Usually inside a minute. If it does not match a filter yet it goes into the
   queue and is re-checked every minute for the first quarter of an hour, then
-  every few minutes, until your wait time runs out.
+  every five minutes until it is two hours old, then hourly, until your wait time
+  runs out.
 </Accordion>
 
 <Accordion title="Will CallPrep change or overwrite anything in my CRM?">
@@ -236,9 +243,9 @@ read. Everything already written to your HubSpot timeline stays.
 </Accordion>
 
 <Accordion title="Can I connect two products to one HubSpot portal?">
-  Not from one CallPrep account — the connection carries one product, and
-  switching products means disconnecting and connecting again. Separate CallPrep
-  accounts can each connect the same portal with their own product.
+  Not from one CallPrep account: an account has one product, which you edit under
+  **Settings → Product**. Separate CallPrep accounts can each connect the same
+  portal with their own product.
 </Accordion>
 
 <Accordion title="Why does HubSpot warn me the app is not verified?">
@@ -251,8 +258,7 @@ read. Everything already written to your HubSpot timeline stays.
 <Accordion title="A contact was created but never researched. Where did it go?">
   Open **Dashboard → Autopilot → Queue**. *Waiting* means the wait time has not
   run out and the lead is still being re-checked; *Abandoned* means it never
-  matched a filter and was dropped without spending a credit. From the abandoned
-  list you can still send a lead to an Autopilot by hand.
+  matched a filter and was dropped without spending a credit.
 </Accordion>
 
 <Accordion title="Does an import or a bulk contact upload trigger outreach?">

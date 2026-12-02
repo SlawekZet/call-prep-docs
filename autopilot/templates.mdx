@@ -5,13 +5,16 @@ description: Start from a ready-made Autopilot instead of a blank one — what a
 
 ## The library
 
-**Dashboard → Autopilot → 📚 Templates.**
+**Dashboard → Autopilot → Templates.**
 
 Each template expands to show everything it would give you: who it targets, the
 whole sequence day by day with each touch's angle and the research it uses, what
 it asks for, and what stops it. A timeline across the top shows the shape of the
 sequence from the lead's side — how many messages, how close together, on which
 channels.
+
+Each touch is one row. Click it to see its angle, or press **Example** on the row
+to see a message it would write for one of your leads.
 
 **Use this template** copies it into your account.
 
@@ -37,19 +40,22 @@ The copy arrives:
 ## Read the warnings before switching it on
 
 A template was written against someone else's CRM and someone else's connected
-channels, so a copy can arrive with gaps. They are listed right after copying:
+channels, so a copy can arrive with gaps. **Use this template** opens your copy in
+the builder, with a **Before it can run** list at the top. Each item links to the
+field that fixes it, and **Turn on** stays greyed out until nothing on the list
+blocks it:
 
-| Warning | What it means | What to do |
+| The list says | What it means | What to do |
 | --- | --- | --- |
-| **Filter properties this portal does not have** | The template filters on a property that does not exist in your HubSpot | Rebuild those rules with your own properties. The rules are kept, not silently deleted, so you can see what was intended |
-| **Channels you have not connected** | It has steps on a channel you do not have | Connect it, or delete those steps |
-| **Matches every lead** | Its filter carries no usable rule in your portal | Add a filter before enabling, unless you deliberately want a catch-all |
-| **The goal needs your link** | A meetings or self-serve template cannot carry someone else's calendar or pricing URL | Paste yours in the builder |
+| *Your HubSpot has no property called "…", so that rule can never match.* | The template filters on a property that does not exist in your HubSpot | Rebuild those rules with your own properties. The rules are kept, not silently deleted, so you can see what was intended |
+| *LinkedIn is on, but not connected, so its touches cannot go out.* (or the same for another channel) | It has steps on a channel you do not have | Connect it, or delete those steps |
+| *It has no lead filter, so every new contact in your CRM enters it.* | The template comes without a filter | Add a filter before enabling, unless you deliberately want a catch-all |
+| *Its goal is "Meetings", which needs your link* | A meetings or self-serve template cannot carry someone else's calendar or pricing URL | Paste yours in the builder |
 
 <Warning>
-  **This is why a copy is never enabled automatically.** An Autopilot whose filter
-  did not survive the copy matches *everyone* — and an enabled one would start
-  contacting your whole CRM before you had read a single line of it.
+  **This is why a copy is never enabled automatically.** A copy without a filter
+  matches *everyone*, and an enabled one would start contacting every new contact
+  in your CRM before you had read a single line of it.
 </Warning>
 
 ---
@@ -65,17 +71,18 @@ would be wrong — not merely empty — in another:
   first message. A template claiming *"I saw you just registered"* to a prospected
   list is a lie in the first sentence.
 
-Tone, goal and qualifying questions **do** come across.
+Tone, goal, qualifying questions and style notes **do** come across.
 
 ---
 
 ## Before you enable a copy
 
-1. Fix anything the warnings named
+1. Fix everything on the **Before it can run** list
 2. Fill in **How did these leads come to you?** in your own words
 3. Run **Show example** on the first two touches — this is the moment to find out
    whether the template's voice fits yours
-4. Check the stop conditions, especially *LinkedIn invite accepted*
+4. Check the stop conditions under **Advanced**, especially *LinkedIn invite
+   accepted*
 5. Check where it sits in the priority list
 
 ---

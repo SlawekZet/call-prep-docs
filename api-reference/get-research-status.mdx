@@ -84,6 +84,7 @@ Continue polling until `status` changes to `completed` or `failed`.
           "posted": "2026-04-21 09:15:00",
           "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:...",
           "reshared": false,
+          "own_words": true,
           "summary": "Reduced sales cycle 18% by mandating pre-call research briefs before every discovery call."
         }
       ]
@@ -120,8 +121,7 @@ Continue polling until `status` changes to `completed` or `failed`.
       "synergy_points": [
         "CallPrep directly eliminates Acme Corp's core pain point — reps spending 45+ minutes on pre-call research — by automating enrichment in under 60 seconds.",
         "Acme Corp's Salesforce and HubSpot integrations align with CallPrep's CRM-native positioning, enabling seamless adoption without workflow disruption.",
-        "Acme Corp sells to enterprise sales teams — the exact buyers who understand and budget for sales productivity tools, reducing education overhead in the sales cycle.",
-        "Acme Corp's focus on outbound personalization makes CallPrep's LinkedIn post analysis and opening talk generation directly relevant to their reps' daily workflow."
+        "Acme Corp sells to enterprise sales teams, the exact buyers who understand and budget for sales productivity tools, reducing education overhead in the sales cycle."
       ],
       "discovery_questions": [
         "You've invested in Salesforce and HubSpot — how are your reps currently pulling pre-call intelligence from those systems before discovery calls, and where does the process break down?",
@@ -177,12 +177,17 @@ Continue polling until `status` changes to `completed` or `failed`.
 {
   "research_id": "res_1a7b6e9c35a9b848",
   "status": "failed",
-  "error": "internal_error"
+  "error": "timeout: job exceeded maximum processing time"
 }
 ```
 
-You can resubmit the same request — a new credit will be consumed.
-If the failure was caused by an infrastructure error, the credit is refunded automatically.
+`error` is a short message that says what went wrong, not a fixed code, so check
+`status` rather than the exact text. A research still running after 10 minutes
+fails with an `error` that starts with `timeout`.
+
+You can resubmit the same request. A new credit will be consumed. The credit for
+the failed research is refunded automatically, unless it timed out: then contact
+[hello@callprep.app](mailto:hello@callprep.app) with the `research_id`.
 
 ---
 
@@ -199,6 +204,11 @@ If the failure was caused by an infrastructure error, the credit is refunded aut
 
 ## Error responses
 
+**400: Missing or malformed research ID** (it must start with `res_`)
+```json
+{ "error": "missing_or_invalid_research_id" }
+```
+
 **401 — Missing or invalid API key**
 ```json
 { "error": "invalid_key" }
@@ -206,7 +216,7 @@ If the failure was caused by an infrastructure error, the credit is refunded aut
 
 **404 — Research ID not found**
 ```json
-{ "error": "not_found" }
+{ "error": "research_not_found" }
 ```
 
 ---

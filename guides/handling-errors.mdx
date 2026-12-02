@@ -85,7 +85,6 @@ try {
 
   switch (err.code) {
     case 'credits_exhausted':
-    case 'trial_limit_reached':
       // Notify user to upgrade — don't retry
       notifyUser('Credit limit reached. Please upgrade your plan.');
       break;
@@ -137,5 +136,5 @@ const { research_id } = await client.research(email);
 logger.info('Research started', { research_id, email });
 
 const result = await client.pollStatus(research_id);
-logger.info('Research completed', { research_id, duration_ms: result._meta?.duration_ms });
+logger.info('Research completed', { research_id, completed_at: result.completed_at });
 ```

@@ -32,6 +32,7 @@ description: Complete reference of all fields returned by GET /research-status.
           "posted": "2026-04-21 09:15:00",
           "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:...",
           "reshared": false,
+          "own_words": true,
           "summary": "Reduced sales cycle 18% by mandating pre-call research briefs before every discovery call."
         }
       ]
@@ -68,8 +69,7 @@ description: Complete reference of all fields returned by GET /research-status.
       "synergy_points": [
         "CallPrep directly eliminates Acme Corp's core pain point — reps spending 45+ minutes on pre-call research — by automating enrichment in under 60 seconds.",
         "Acme Corp's Salesforce and HubSpot integrations align with CallPrep's CRM-native positioning, enabling seamless adoption without workflow disruption.",
-        "Acme Corp sells to enterprise sales teams — the exact buyers who understand and budget for sales productivity tools, reducing education overhead in the sales cycle.",
-        "Acme Corp's focus on outbound personalization makes CallPrep's LinkedIn post analysis and opening talk generation directly relevant to their reps' daily workflow."
+        "Acme Corp sells to enterprise sales teams, the exact buyers who understand and budget for sales productivity tools, reducing education overhead in the sales cycle."
       ],
       "discovery_questions": [
         "You've invested in Salesforce and HubSpot — how are your reps currently pulling pre-call intelligence from those systems before discovery calls, and where does the process break down?",
@@ -121,8 +121,9 @@ description: Complete reference of all fields returned by GET /research-status.
 
 | Field             | Description                                                              |
 | ----------------- | ------------------------------------------------------------------------ |
+| `id`              | Record ID                                                                |
 | `name`            | Full name                                                                |
-| `title`           | Job title, translated to English                                         |
+| `title`           | Job title, translated into the language set under **Settings → AI content** |
 | `company`         | Current company name                                                     |
 | `email`           | Work email address                                                       |
 | `linkedin_url`    | LinkedIn profile URL                                                     |
@@ -132,16 +133,32 @@ description: Complete reference of all fields returned by GET /research-status.
 | `opening_talk`    | 3 conversation starters personalised to the prospect's LinkedIn activity |
 | `posts`           | Up to 3 recent LinkedIn posts with AI-generated summaries                |
 
+### posts fields
+
+Each post, for the prospect and for the company, has these fields:
+
+| Field       | Description                                                              |
+| ----------- | ------------------------------------------------------------------------ |
+| `text`      | The post text. For a reshare with a comment, this is their comment      |
+| `posted`    | When it was posted                                                       |
+| `post_url`  | Link to the post (can be empty)                                          |
+| `reshared`  | `true` when they reshared someone else's post                           |
+| `own_words` | `true` when `text` is their own words. `false` when `text` is someone else's post they reshared without a comment. Can be missing on older research |
+| `summary`   | AI-generated summary of the post                                         |
+
 ---
 
 ## company fields
 
 | Field                 | Description                                               |
 | --------------------- | --------------------------------------------------------- |
+| `id`                  | Record ID                                                 |
 | `name`                | Company name                                              |
-| `description`         | Company description, translated to English                |
+| `description`         | Company description, translated into the language set under **Settings → AI content** |
 | `linkedin_url`        | LinkedIn company page URL                                 |
 | `website`             | Company website                                           |
+| `domain`              | Usually the domain of the prospect's email address. For a prospect with a personal mailbox (such as Gmail) it can be an internal ID instead, so use `website` for the company's web address |
+| `logotype`            | Company logo URL (often empty)                            |
 | `industry`            | Industry (e.g. `software`, `marketing & advertising`)     |
 | `hq`                  | Headquarters location                                     |
 | `revenue`             | Estimated annual revenue (nullable)                       |
@@ -150,7 +167,7 @@ description: Complete reference of all fields returned by GET /research-status.
 | `problems`            | 4 problems the company solves for its customers           |
 | `services`            | 4 main services or products the company offers            |
 | `icp`                 | 4 Ideal Customer Profiles of the company                  |
-| `synergy_points`      | 4 synergies between this company and **your product**     |
+| `synergy_points`      | 3 synergies between this company and **your product**     |
 | `discovery_questions` | 3 discovery questions tailored for this specific prospect |
 | `clients`             | Estimated client count (nullable)                         |
 | `news`                | Up to 3 recent company news items (max 12 months old)     |
@@ -166,14 +183,18 @@ description: Complete reference of all fields returned by GET /research-status.
   plans, `decision_makers` will be an empty array.
 </Note>
 
-| Field            | Description                  |
-| ---------------- | ---------------------------- |
-| `full_name`      | Full name                    |
-| `position_title` | Job title                    |
-| `linkedin_url`   | LinkedIn profile URL         |
-| `picture_url`    | Profile photo URL (nullable) |
-| `location_text`  | Location (nullable)          |
-| `company_name`   | Company they work at         |
+| Field                  | Description                  |
+| ---------------------- | ---------------------------- |
+| `id`                   | Record ID                    |
+| `full_name`            | Full name                    |
+| `first_name`           | First name (nullable)        |
+| `last_name`            | Last name (nullable)         |
+| `position_title`       | Job title                    |
+| `linkedin_url`         | LinkedIn profile URL         |
+| `picture_url`          | Profile photo URL (nullable) |
+| `location_text`        | Location (nullable)          |
+| `company_name`         | Company they work at         |
+| `company_linkedin_url` | Company LinkedIn page URL (nullable) |
 
 ---
 

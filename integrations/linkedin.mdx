@@ -74,16 +74,14 @@ the account:
 | --- | --- | --- |
 | **Timezone** | Your browser's timezone | Everything below is in this timezone |
 | **Send from / Send until** | 06:00 – 22:00 | Outside 06:00–22:00 you must confirm the risk before saving |
-| **Send on weekends** | Off | Turning it on also needs a confirmation |
-| **Daily limit** | Up to **20** invites | A hard ceiling — it cannot be raised, only lowered |
+| **Weekdays only** | Always | Invites and messages are never sent at weekends. There is no setting to change this |
+| **Daily limit** | Up to **20** invites | A hard ceiling: it cannot be raised, only lowered. Follow-up messages count toward the same limit |
 
 {/* SCREENSHOT li-2 — spec in SCREENSHOTS.md */}
 
 <Warning>
   **20 invites a day per account is the maximum.** LinkedIn restricts accounts
-  that behave unlike a person — sending at night, at weekends, or at volume. To
-  send more, connect an additional LinkedIn account: each one has its own
-  allowance.
+  that behave unlike a person: sending at night, at weekends, or at volume.
 </Warning>
 
 On top of the daily limit, CallPrep spaces sends out on its own:
@@ -98,9 +96,15 @@ On top of the daily limit, CallPrep spaces sends out on its own:
 ## What gets sent
 
 **The connection note** is written per lead from the research and from the angle
-you gave the step in your Autopilot. LinkedIn allows 200 characters, so notes are
-short by necessity. If a note comes back longer, it is trimmed back to a complete
-sentence — never cut mid-word — and the Activity timeline marks it as shortened.
+you gave the step in your Autopilot. Notes are limited to 200 characters on every
+LinkedIn account, so they are short by necessity. If a note comes back longer, it
+is trimmed back to a complete sentence (never cut mid-word), and the Activity
+timeline marks it as shortened.
+
+**You can also write the note yourself.** On the invite step in the Autopilot
+builder, choose **You, word for word**. The note is then sent exactly as you wrote
+it, without the AI. **+ First name** inserts the lead's first name, and a lead
+without a usable first name is skipped.
 
 **If there is nothing credible to say, nothing is sent.** When the research turned
 up no usable angle, or the lead's name is not a real name (a role mailbox like
@@ -109,9 +113,9 @@ than sent as a generic note.
 
 **Follow-up messages** are a separate step type and only work on people you are
 connected to. A message step waits for the invite to be accepted and, if that has
-not happened within a week of its scheduled date, it is dropped with the reason
-*never connected*. Message steps allow more room than the note, but stay short on
-purpose — a long DM reads as a pitch.
+not happened within a week of the invite being sent, it is dropped as *LinkedIn
+invite was never accepted*. Message steps allow more room than the note, but stay
+short on purpose: a long DM reads as a pitch.
 
 **People you are already connected to are never invited.** The invite step is
 skipped as *already connected*, and any message steps behind it run normally.
@@ -120,10 +124,13 @@ skipped as *already connected*, and any message steps behind it run normally.
 
 ## Multiple accounts
 
-Connect more than one LinkedIn account to increase throughput — each has its own
-20-a-day allowance, its own hours and its own timezone. On a shared HubSpot
-portal, a lead is routed to the rep who owns the contact, and goes out from that
-rep's own seat.
+Each rep connects their own LinkedIn account from their own CallPrep account. On
+a shared HubSpot portal, a lead is routed to the rep who owns the contact, and
+goes out from that rep's own seat.
+
+The 20-a-day limit counts everything sent on LinkedIn from one CallPrep account,
+so connecting a second LinkedIn account to the same CallPrep account does not add
+another 20 a day.
 
 ---
 
@@ -131,7 +138,7 @@ rep's own seat.
 
 - **Pause** stops that seat sending while keeping the connection. Leads stay
   enrolled and resume when you unpause.
-- **Reconnect** is what a *checkpoint* or *disconnected* status needs — LinkedIn
+- **Reconnect** is what an *Action needed* or *Disconnected* status needs. LinkedIn
   asked for verification again, or the session ended.
 - **Disconnect** removes the account. LinkedIn steps have nowhere to send from
   until another account is connected.
@@ -139,10 +146,10 @@ rep's own seat.
 | Status | What it means |
 | --- | --- |
 | **Connected** | Ready to send |
-| **Pending** | The connection was started but not finished — complete the sign-in |
-| **Checkpoint** | LinkedIn asked for extra verification. Reconnect, or use the email + password method |
+| **Connecting…** | The connection was started but not finished. Complete the sign-in |
+| **Action needed** | LinkedIn asked for extra verification. Reconnect, or use the email + password method |
 | **Disconnected** | The session ended. Reconnect |
-| **Error · already connected** | This LinkedIn account is already on your CallPrep account — remove the duplicate row |
+| **Already connected** | This LinkedIn account is already on your CallPrep account. Remove this duplicate row |
 
 ---
 
@@ -165,16 +172,15 @@ so is a skipped or rescheduled touch. See [Credits](/plans/credits).
 
 <Accordion title="Can I raise the 20-per-day limit?">
   No. It is enforced in the product, not just in the form, so a higher number
-  would be a setting that silently does nothing. Connect another LinkedIn account
-  to add another 20 a day.
+  would be a setting that silently does nothing.
 </Accordion>
 
 <Accordion title="Is my LinkedIn account safe?">
   The limits exist for exactly this reason: no more than 20 invites a day, a
-  randomised gap between them, working hours only, weekends off by default, and no
+  randomised gap between them, working hours only, never at weekends, and no
   invite to someone you are already connected to. You can go outside the safe
-  hours or send at weekends, but only deliberately — CallPrep asks you to confirm
-  and records that you did.
+  hours, but only deliberately: CallPrep asks you to confirm and records that you
+  did.
 </Accordion>
 
 <Accordion title="I sign in to LinkedIn with Google and have no password. Can I connect?">
@@ -188,15 +194,18 @@ so is a skipped or rescheduled touch. See [Credits](/plans/credits).
 </Accordion>
 
 <Accordion title="What happens if someone accepts but never answers?">
-  Whatever your Autopilot says. If you switched on **LinkedIn invite accepted**
-  as a stop condition, the sequence ends there and the acceptance is counted as a
-  win. If you did not, the follow-up messages you designed keep going.
+  Whatever your Autopilot says. If you switched on **LinkedIn invite accepted
+  (you're connected)** as a stop condition, the acceptance is counted as a win, and
+  the sequence ends there unless LinkedIn message steps are still waiting to go
+  out. If you did not, the follow-up messages you designed keep going.
 </Accordion>
 
 <Accordion title="Why was an invite skipped?">
   Open the Autopilot's **Activity** and expand the lead — every skip carries its
   reason: no LinkedIn profile found, already connected, no credible angle to write
-  from, or the seat's daily limit and window. Nothing is skipped silently.
+  from, or no usable first name. Nothing is skipped silently. An invite that does
+  not fit the seat's daily limit or window is not skipped: it waits for the next
+  slot.
 </Accordion>
 
 <Accordion title="Can I review each invite before it goes out?">
