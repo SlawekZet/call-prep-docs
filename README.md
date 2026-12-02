@@ -31,6 +31,11 @@ npm install --no-save @mdx-js/mdx@3.1.1 remark-gfm@4.0.1
 node scripts/check-mdx.mjs
 ```
 
+Mintlify publishes every `.md` and `.mdx` file as a page, linked or not.
+Internal notes (`SCREENSHOTS.md`, `VIDEOS.md`, `TO_DO.md`, this README) are
+listed in `.mintignore`, so they stay off the site. A new internal note goes
+there too.
+
 ## Structure
 
 ```
