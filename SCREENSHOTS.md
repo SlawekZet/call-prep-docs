@@ -270,3 +270,25 @@ marker with:
 - **Optional companion** `extension-battlecard.png`: the battlecard email itself,
   opened on a phone or in a mail client. Worth more than either of the above —
   it is the thing people actually keep
+
+---
+
+## AI assistants: `integrations/ai-assistants.mdx`
+
+### mcp-1 · The CallPrep consent screen
+- **File:** `mcp-consent.png`
+- **Where:** the page CallPrep opens when you connect an assistant, for example
+  claude.ai → Customize → Connectors → Add custom connector → Sign in now →
+  Register automatically
+- **Must show:** the whole card: the app asking (Claude), the signed-in account
+  with Switch account, what it will be able to do, where it sends you back, and
+  the Deny and Allow buttons
+- **Redact:** the account email if it is a real person's
+
+### mcp-2 · Connected apps
+- **File:** `mcp-connected-apps.png`
+- **Where:** Settings → Security → Connected apps
+- **State:** at least one assistant connected and used today, so the row shows
+  its calls
+- **Must show:** the card with that row and its Disconnect button. Optional
+  second shot with the "Yes, disconnect" confirmation open
