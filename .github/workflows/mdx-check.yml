@@ -1,0 +1,23 @@
+name: MDX check
+
+# Mintlify does not build pull requests, so a page it cannot parse is found
+# only after merge, when it stops the whole deploy. This compiles every page
+# on the pull request instead.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mdx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund @mdx-js/mdx@3.1.1 remark-gfm@4.0.1
+      - run: node scripts/check-mdx.mjs
