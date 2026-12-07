@@ -1,6 +1,6 @@
 ---
 title: MCP server (Claude, ChatGPT)
-description: Connect Claude, ChatGPT or Claude Code to the CallPrep MCP server and research a lead from the chat.
+description: Connect Claude, ChatGPT or Claude Code to the CallPrep MCP server to research leads and run campaigns from the chat.
 tag: "Beta"
 ---
 
@@ -16,8 +16,8 @@ The CallPrep MCP server connects your AI assistant to your CallPrep account. MCP
 assistants use to connect to outside services. Claude calls an MCP server a
 *connector*.
 
-Once it is connected, ask your assistant about a lead in plain words, for example
-*"Research jane@acme.com with CallPrep"*.
+Once it is connected, ask your assistant in plain words, for example
+*"Research jane@acme.com with CallPrep"* or *"Show my CallPrep campaigns"*.
 
 The assistant can:
 
@@ -26,11 +26,17 @@ The assistant can:
   assistant gets the result a moment later.
 - **Read a research result** that it started, or that was started through the
   [CallPrep API](/api-reference/post-research). Reading costs nothing.
+- **Run your campaigns:** set up your product, build a campaign, preview its
+  messages, turn it on and off, add people to it, send the emails CallPrep writes
+  for you, and stop writing to someone. See [Campaigns](#campaigns) below.
 
 It cannot read research started from your calendar, the Chrome extension or an
 Autopilot. Open those in CallPrep.
 
-The MCP server does not send messages and does not change your Autopilots.
+<Note>
+  Campaigns from the chat are in an earlier beta than research. If your assistant
+  does not see them, write to us at [hello@callprep.app](mailto:hello@callprep.app).
+</Note>
 
 **MCP server address:** `https://mcp.callprep.app/mcp`
 
@@ -111,7 +117,133 @@ The assistant loses access at once. To use it again, connect it again.
 A connection that is not used for 30 days ends by itself. A connection made with an
 API key ends when you revoke the key.
 
+### Take back campaign access only
+
+To keep research but stop an assistant from working with your campaigns:
+
+1. In **Settings** → **Security** → **Connected apps**, find the assistant.
+2. Next to **Can work with your campaigns**, click **Remove**.
+3. Confirm with **Yes, remove**.
+
+To give it back, click **Turn on** next to **Campaigns are off for this app**. You
+do not need to connect the assistant again.
+
 {/* SCREENSHOT mcp-2: spec in SCREENSHOTS.md */}
+
+---
+
+## Campaigns
+
+A campaign is an Autopilot: who it writes to, on which channels, and a sequence of
+messages that CallPrep writes for each person from their research. Everything you
+can do here you can also see and change in CallPrep under **Autopilot**.
+
+### Two kinds of campaign
+
+| Kind | Who is in it |
+| --- | --- |
+| **List** | Only the people your assistant adds. New HubSpot contacts never enter it. A campaign made in the chat is a list campaign unless you ask for a HubSpot one. |
+| **HubSpot** | Every new HubSpot contact that matches its lead filter, like an Autopilot built in CallPrep. |
+
+### Build and turn on a campaign
+
+1. **Product.** Every message is written from your product. If it is not set up
+   yet, ask the assistant to set it up from your website. A new product needs its
+   website, a name and a description.
+2. **Campaign.** Describe what you want, for example *"Make a CallPrep campaign: an
+   email, then a LinkedIn invite two days later, for people who signed up for our
+   webinar"*. The campaign is always saved **off**, so nothing is sent yet. The
+   assistant tells you what is still missing.
+3. **Preview.** Ask for an example message. The assistant writes one for a lead you
+   researched through the MCP server or the API. Nothing is sent.
+4. **Turn on.** Ask the assistant to turn it on. This works only when nothing is
+   missing and the current version was previewed. If you change the campaign after
+   the preview, preview it again.
+
+A campaign that is on cannot be changed from the chat, except to add a stop rule.
+Ask the assistant to turn it off first. Turning a campaign off stops new people from
+entering it. People already in it keep getting their remaining messages.
+
+A HubSpot campaign with no lead filter would take every new contact, so the
+assistant cannot turn one on. Give it a filter, or make it a list campaign.
+
+### Add people to a campaign
+
+Ask the assistant to add people to a campaign that is on, up to 50 at a time.
+CallPrep researches each person (one credit each, nothing for someone already
+researched) and the campaign starts writing to them.
+
+- **The assistant first checks** who would be added and how many credits it uses,
+  and adds them only after that.
+- **It asks how you know these people.** You may add only people you already have a
+  relationship with: they signed up or asked about your product, they wrote to you
+  first, they are a customer, user or partner, you talked and they agreed to be
+  contacted, or they agreed to be contacted in another way. CallPrep records your
+  answer, and you can see it on the lead in the campaign's **Activity**. Do not add
+  people you found in a search, on LinkedIn or in a bought list.
+- **A HubSpot campaign** takes only contacts of the HubSpot account connected to
+  CallPrep. The assistant tells you who is not there. A list campaign takes anyone.
+- **CallPrep skips** people who unsubscribed, are already in the campaign, or are on
+  your excluded domains.
+
+### Emails your assistant sends
+
+In a **list campaign**, CallPrep writes each email, but your assistant sends it from
+your own mailbox. Your assistant needs a mail connector for that, for example Gmail
+or Outlook.
+
+1. Ask the assistant, for example *"Send my CallPrep emails"*.
+2. It gets the emails waiting to be sent, up to 50 at a time: who to send to, the
+   subject and the text.
+3. It sends each one from your mailbox, exactly as written, and then tells CallPrep
+   which ones went out.
+
+The next email to the same person is written only after the previous one was marked
+as sent. An email that nobody sends within 7 days is dropped. Each email ends with
+your sender details and an unsubscribe link.
+
+In a **HubSpot campaign**, CallPrep sends the emails from the mailboxes connected in
+CallPrep, as in any Autopilot. LinkedIn, WhatsApp and Telegram messages are always
+sent by CallPrep from the accounts connected in CallPrep.
+
+### Replies and "please stop"
+
+Replies to the emails your assistant sends arrive in your mailbox, not in CallPrep.
+Tell your assistant when someone replies or asks you to stop, for example
+*"jane@acme.com replied"* or *"tom@acme.com asked us to stop"*, so CallPrep stops
+writing to them:
+
+| What happened | What CallPrep does |
+| --- | --- |
+| They asked to stop | Ends every campaign writing to them, on every channel, and never adds them again. This cannot be undone from the chat. |
+| They replied | Counts it as a reply. Campaigns that stop on a reply stop writing to them. |
+| You want to close them | Ends their campaigns. You can add them again later. |
+
+---
+
+## All tools
+
+These are the tools your assistant sees. You do not need their names: ask in plain
+words and the assistant picks the right one.
+
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `research_lead` | Researches a lead by email address | 1 |
+| `get_research_result` | Reads a research started through the MCP server or the API | none |
+| `get_product` | Shows the product your messages are written from | none |
+| `save_product` | Sets up or changes the product | none |
+| `get_campaigns` | Lists your campaigns: on or off, channels, steps, people, messages sent | none |
+| `get_campaign` | Shows one campaign: goal, tone, stop rules, steps and numbers | none |
+| `save_campaign` | Creates or changes a campaign, always saved off | none |
+| `preview_campaign` | Writes one example message without sending it | none |
+| `set_campaign_state` | Turns a campaign on or off | none |
+| `add_to_campaign` | Adds up to 50 people to a campaign that is on | 1 per new research |
+| `get_messages_to_send` | Lists the emails waiting for your assistant to send | none |
+| `mark_sent` | Tells CallPrep which of those emails went out | none |
+| `stop_lead` | Stops campaigns writing to up to 50 people | none |
+
+Claude and ChatGPT usually ask you before the assistant uses a tool that changes
+something, like turning a campaign on or adding people.
 
 ---
 
@@ -122,7 +254,8 @@ API key ends when you revoke the key.
 | Researches through the MCP server | 50 a day per account |
 | All MCP server requests | 500 a day per account |
 
-The limits reset at midnight UTC. A research also needs a free credit, as always.
+Each person added to a campaign counts as one research toward the daily limit. The
+limits reset at midnight UTC. A research also needs a free credit, as always.
 
 ---
 
@@ -135,6 +268,9 @@ The limits reset at midnight UTC. A research also needs a free credit, as always
 - A research result contains the lead's name, job title, company, business email
   address, professional profile, recent public posts, company information,
   conversation openers and the company's decision makers.
+- For campaigns, the assistant receives your product, your campaign settings and
+  numbers, and the emails waiting to be sent (address, subject and text). Replies
+  and other results stay in CallPrep.
 
 More in our [privacy policy](https://callprep.app/privacy).
 
@@ -155,6 +291,24 @@ More in our [privacy policy](https://callprep.app/privacy).
   <Accordion title="The assistant asks me to connect again">
     The connection was disconnected in Settings, or it was not used for 30 days.
     Connect it again as described above.
+  </Accordion>
+  <Accordion title="The assistant does not see the campaign tools">
+    Campaigns may not be on for this assistant. In CallPrep, open **Settings** →
+    **Security** → **Connected apps** and click **Turn on** next to **Campaigns are
+    off for this app**. If you do not see that line, campaigns are not open for your
+    account yet: write to us at [hello@callprep.app](mailto:hello@callprep.app).
+  </Accordion>
+  <Accordion title="The assistant says the campaign can't be turned on yet">
+    Something is still missing, or the campaign changed after its last preview. Ask
+    the assistant what is missing, fix it, ask for a preview, then turn it on again.
+  </Accordion>
+  <Accordion title="The assistant can't add people">
+    People can be added only to a campaign that is on. Turn it on first.
+  </Accordion>
+  <Accordion title="No emails are waiting to be sent">
+    A list campaign writes the next email when it is due, and only after the
+    previous one to the same person was marked as sent. A HubSpot campaign sends its
+    emails from CallPrep, so they never wait for your assistant.
   </Accordion>
   <Accordion title="The assistant says the daily limit is reached">
     Your account used its daily MCP server limit. It resets at midnight UTC.
