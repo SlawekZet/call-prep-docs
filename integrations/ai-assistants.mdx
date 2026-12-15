@@ -86,7 +86,11 @@ Then sign in:
 1. Start Claude Code with `claude`.
 2. Type `/mcp` and choose **callprep**.
 3. Choose **Authenticate**. Your browser opens CallPrep.
-4. Check the account and click **Allow**.
+4. Check the account and click **Allow** right away. Claude Code waits for your
+   answer only for a short time.
+
+Do these steps yourself. If you ask Claude in the chat to sign in for you, the link
+it gives you may no longer work.
 
 <Tip>
   If Claude Code answers "Please run /login", it is asking you to sign in to your
@@ -296,6 +300,27 @@ More in our [privacy policy](https://callprep.app/privacy).
   <Accordion title="The assistant asks me to connect again">
     The connection was disconnected in Settings, or it was not used for 30 days.
     Connect it again as described above.
+  </Accordion>
+  <Accordion title="After I click Allow, the page says localhost refused to connect">
+    Claude Code was no longer waiting for the answer from your browser. This happens
+    when the sign-in link is old, or when Claude gave you the link in the chat.
+
+    1. In Claude Code, type `/mcp` yourself, choose **callprep**, then
+       **Authenticate**.
+    2. Click **Allow** as soon as the page opens.
+
+    If you see the same page again, connect without localhost:
+
+    1. Add CallPrep in Claude, as described in [Claude](#claude) above. Use the
+       account you use in Claude Code. On a Team or Enterprise plan, an owner has to
+       add it.
+    2. Remove the old entry, because Claude Code would keep using it:
+
+       ```bash
+       claude mcp remove callprep
+       ```
+
+    3. Close Claude Code and start it again.
   </Accordion>
   <Accordion title="The assistant does not see the campaign tools">
     Campaigns may not be on for this assistant. In CallPrep, open **Settings** →
